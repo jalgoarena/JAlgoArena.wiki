@@ -17,9 +17,56 @@ There is couple of requirements which has to be met - so the judge agent can be 
 * it produces JudgeResult json object, which is result of judgement. See below the schema
 
 ### JudgeResult
+JSON object with below fields:
+* ```status_code``` - status of the judgement result. It's enumeration of possible states, for details see below. It's required field which has to be always filled.
+* ```error_message``` - error message in case of runtime or compile error. Value is ignored if no error.
+* ```elapsed_time``` - elapsed time (double), calculated for processing all test cases in milliseconds. Value is ignored if error appears. 
+* ```consumed_memory``` - consumed memory (int), calculated for processing all test cases in bytes. Value is ignored if error appears.
+* ```testcase_results``` - array of Boolean values, indicating by true the passed test case and by false the failure. If there is error - the field can be skept.
+
+Example of accepted result:
+```json
+{
+   "status_code": "ACCEPTED",
+   "error_message": "",
+   "elapsed_time": 12.24235,
+   "consumed_memory": 0,
+   "testcase_results": [true, true, true, true, true, true]
+}
+```
+
+Example of compile error result:
+```json
+{
+   "status_code": "COMPILE_ERROR",
+   "error_message": "Line:11: error: missing return statement\n    }\n    ^\n",
+   "elapsed_time": 0.0,
+   "consumed_memory": 0
+}
+```
+
+Example of runtime error result:
+```json
+{
+   "status_code": "RUNTIME_ERROR",
+   "error_message": "java.lang.RuntimeException: Example error",
+   "elapsed_time": -1.0,
+   "consumed_memory": -1
+}
+```
+
+Example of wrong answer result:
+```json
+{
+   "status_code": "WRONG_ANSWER",
+   "elapsed_time": -1.0,
+   "consumed_memory": -1,
+   "testcase_results": [false, false, false, false, true, false, true]
+}
+```
 
 ### StatusCode
-It's one of the below values:
+Enumeration of below values:
 * ACCEPTED - everything is fine and submission is accepted
 * WRONG_ANSWER - one of the test cases didn't succeed
 * COMPILE_ERROR - there is compilation/syntax error
