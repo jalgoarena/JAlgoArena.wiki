@@ -65,6 +65,24 @@ Example of wrong answer result:
 }
 ```
 
+Example of time limit exceeded result:
+```json
+{
+   "status_code": "TIME_LIMIT_EXCEEDED",
+   "elapsed_time": -1.0,
+   "consumed_memory": -1
+}
+```
+
+Example of memory limit exceeded result:
+```json
+{
+   "status_code": "MEMORY_LIMIT_EXCEEDED",
+   "elapsed_time": -1.0,
+   "consumed_memory": -1
+}
+```
+
 ### StatusCode
 Enumeration of below values:
 * ACCEPTED - everything is fine and submission is accepted
