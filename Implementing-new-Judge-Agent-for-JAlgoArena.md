@@ -118,6 +118,8 @@ JSON object with below fields:
 
 From all above - id, title, description, timeLimit, memoryLimit and level you pass as it is when receiving from Problems Service. Additionally - you have to clean values of function and testCases and generating skeletonCode based on function value.
 
+You can find instance of Problems Service on heroku: [jalgoarena-problems.herokuapp.com](https://jalgoarena-problems.herokuapp.com/health)
+
 ### Function Schema
 
 ### TestCases Schema
