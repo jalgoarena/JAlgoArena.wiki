@@ -126,7 +126,60 @@ You can find instance of Problems Service on heroku: [jalgoarena-problems.heroku
 * ```parameters``` - (Parameters[]) meta-data describing parameters of the generated method. See Parameters schema below for more details.
 
 ### Function Return Schema
+* ```type``` - (string) if you are using dynamic language, you can skip it. In other case it defines java type name, which you should map into your language types
+* ```comment``` - (string) defines comment which should be added next to generated method for return type
 
 ### Function Parameter Schema
+* ```name``` - (string) parameter name used in signature of generated method
+* ```type``` - (string) if you are using dynamic language, you can skip it. In other case it defines java type name, which you should map into your language types
+* ```comment``` - (string) efines comment which should be added next to generated method for particular parameter type
 
 ### TestCases Schema
+* ```input``` - (string) json array with json objects inserted as parameters for generated function
+* ```output``` - (string) json object expected as result - checked during judgement
+
+Example problem for Fibonacci problem:
+```json
+{
+  "id": "fib",
+  "title": "Fibonacci",
+  "description": "Write the `fib` function to return the N'th term.\r\nWe start counting from:\r\n* fib(0) = 0\r\n* fib(1) = 1.\r\n\r\n### Examples\r\n\r\n* `0` -> `0`\r\n* `6` -> `8`",
+  "timeLimit": 1,
+  "memoryLimit": 32,
+  "function": {
+    "name": "fib",
+    "return": {
+      "type": "java.lang.Long",
+      "comment": " N'th term of Fibonacci sequence"
+    },
+    "parameters": [
+      {
+        "name": "n",
+        "type": "java.lang.Integer",
+        "comment": "id of fibonacci term to be returned"
+      }
+    ]
+  },
+  "testCases": [
+    {
+      "input": [
+        "0"
+      ],
+      "output": 0
+    },
+    {
+      "input": [
+        "1"
+      ],
+      "output": 1
+    },
+    {
+      "input": [
+        "2"
+      ],
+      "output": 1
+    }
+  ],
+  "level": 1
+}
+```
