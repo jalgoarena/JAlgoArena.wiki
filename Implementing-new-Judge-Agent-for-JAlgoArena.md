@@ -91,3 +91,19 @@ Enumeration of below values:
 * RUNTIME_ERROR - there is runtime error
 * TIME_LIMIT_EXCEEDED - time limit is exceeded, solutions takes too long to execute
 * MEMORY_LIMIT_EXCEEDED - memory limit is exceeded, solutions takes too much memory to execute
+
+## ```/problems/{id}``` 
+* GET
+ * Produces - ```application/json```
+* this endpoint returns problem data enriched with skeleton code for supported languages
+* it produces Problem json object, which is result of enrichment of original problem queried from Problems Service. The problem itself is enriched with skeleton codes for all supported programming languages. See below the Problem schema
+
+## ```/problems``` 
+* GET
+ * Produces - ```application/json```
+* this endpoint returns all problems data enriched with skeleton code for supported languages
+* it produces array of Problems json object, which is result of enrichment of original problems queried from Problems Service. Every problem itself is enriched with skeleton codes for all supported programming languages. See below the Problem schema
+
+### Problem
+JSON object with below fields:
+* 
