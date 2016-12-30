@@ -16,7 +16,7 @@ There is couple of requirements which has to be met - so the judge agent can be 
 * this is main endpoint which serves UI to pass user source code for judgement. It assumes that you can recognize languages you support and handle them
 * it produces JudgeResult json object, which is result of judgement. See below the schema
 
-### JudgeResult
+### JudgeResult Schema
 JSON object with below fields:
 * ```status_code``` - (string) status of the judgement result. It's enumeration of possible states, for details see below. It's required field which has to be always filled. 
 * ```error_message``` - (string) error message in case of runtime or compile error. Value is ignored if no error.
@@ -83,7 +83,7 @@ Example of memory limit exceeded result:
 }
 ```
 
-### StatusCode
+### StatusCode Schema
 Enumeration of below values:
 * ACCEPTED - everything is fine and submission is accepted
 * WRONG_ANSWER - one of the test cases didn't succeed
@@ -104,7 +104,7 @@ Enumeration of below values:
 * this endpoint returns all problems data enriched with skeleton code for supported languages
 * it produces array of Problems json object, which is result of enrichment of original problems queried from Problems Service. Every problem itself is enriched with skeleton codes for all supported programming languages. See below the Problem schema
 
-### Problem
+### Problem Schema
 JSON object with below fields:
 * ```id``` - (string) problem id
 * ```title``` - (string) problem title
@@ -118,6 +118,6 @@ JSON object with below fields:
 
 From all above - id, title, description, timeLimit, memoryLimit and level you pass as it is when receiving from Problems Service. Additionally - you have to clean values of function and testCases and generating skeletonCode based on function value.
 
-### Function
+### Function Schema
 
-### TestCases
+### TestCases Schema
