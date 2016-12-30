@@ -106,4 +106,3 @@ Enumeration of below values:
 
 ### Problem
 JSON object with below fields:
-* 
