@@ -111,7 +111,7 @@ JSON object with below fields:
 * ```description``` - (string) problem description written in Markdown - so it can be later displayed with formatting - check [Remarkable](https://jonschlinkert.github.io/remarkable/demo/) for more details
 * ```timeLimit``` - (int) time limit in seconds
 * ```memoryLimit``` - (int) memory limit in kilobytes
-* ```function``` - (meta-data) function specification - check Function schema below for more details. This is something you receive from Problems Service, but cleanup before sending to UI.
+* ```function``` - (Function) function specification - check Function schema below for more details. This is something you receive from Problems Service, but cleanup before sending to UI.
 * ```testCases``` - (meta-data) test cases specification - check TestCases schema below for more details. This is something you receive from Problems Service, but cleanup before sending to UI.
 * ```skeletonCode``` - (string) skeleton code which will be used by UI for pasting it before user will start implementing solution for a problem. It's agent responsibility to generate it based on function meta-data
 * ```level``` - (int) difficulty level, 1 means easy, 2 means medium, 3 means hard
@@ -121,5 +121,12 @@ From all above - id, title, description, timeLimit, memoryLimit and level you pa
 You can find instance of Problems Service on heroku: [jalgoarena-problems.herokuapp.com](https://jalgoarena-problems.herokuapp.com/health)
 
 ### Function Schema
+* ```name``` - (string) function name - usually used for generated method name
+* ```return``` - (Return) meta-data describing return value of the generated method. See Return schema below for more details.
+* ```parameters``` - (Parameters[]) meta-data describing parameters of the generated method. See Parameters schema below for more details.
+
+### Function Return Schema
+
+### Function Parameter Schema
 
 ### TestCases Schema
