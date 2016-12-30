@@ -18,11 +18,11 @@ There is couple of requirements which has to be met - so the judge agent can be 
 
 ### JudgeResult
 JSON object with below fields:
-* ```status_code``` - status of the judgement result. It's enumeration of possible states, for details see below. It's required field which has to be always filled.
-* ```error_message``` - error message in case of runtime or compile error. Value is ignored if no error.
-* ```elapsed_time``` - elapsed time (double), calculated for processing all test cases in milliseconds. Value is ignored if error appears. 
-* ```consumed_memory``` - consumed memory (int), calculated for processing all test cases in bytes. Value is ignored if error appears.
-* ```testcase_results``` - array of Boolean values, indicating by true the passed test case and by false the failure. If there is error - the field can be skept.
+* ```status_code``` - (string) status of the judgement result. It's enumeration of possible states, for details see below. It's required field which has to be always filled. 
+* ```error_message``` - (string) error message in case of runtime or compile error. Value is ignored if no error.
+* ```elapsed_time``` - (double) elapsed time, calculated for processing all test cases in milliseconds. Value is ignored if error appears. 
+* ```consumed_memory``` - (int) consumed memory, calculated for processing all test cases in bytes. Value is ignored if error appears.
+* ```testcase_results``` -(bool[]) array of Boolean values, indicating by true the passed test case and by false the failure. If there is error - the field can be skept.
 
 Example of accepted result:
 ```json
@@ -106,3 +106,18 @@ Enumeration of below values:
 
 ### Problem
 JSON object with below fields:
+* ```id``` - (string) problem id
+* ```title``` - (string) problem title
+* ```description``` - (string) problem description written in Markdown - so it can be later displayed with formatting - check [Remarkable](https://jonschlinkert.github.io/remarkable/demo/) for more details
+* ```timeLimit``` - (int) time limit in seconds
+* ```memoryLimit``` - (int) memory limit in kilobytes
+* ```function``` - (meta-data) function specification - check Function schema below for more details. This is something you receive from Problems Service, but cleanup before sending to UI.
+* ```testCases``` - (meta-data) test cases specification - check TestCases schema below for more details. This is something you receive from Problems Service, but cleanup before sending to UI.
+* ```skeletonCode``` - (string) skeleton code which will be used by UI for pasting it before user will start implementing solution for a problem. It's agent responsibility to generate it based on function meta-data
+* ```level``` - (int) difficulty level, 1 means easy, 2 means medium, 3 means hard
+
+From all above - id, title, description, timeLimit, memoryLimit and level you pass as it is when receiving from Problems Service. Additionally - you have to clean values of function and testCases and generating skeletonCode based on function value.
+
+### Function
+
+### TestCases
