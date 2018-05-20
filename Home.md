@@ -6,7 +6,6 @@ JAlgoArena is licensed under the [Apache License, Version 2.0](http://www.apache
 
 [Overview](#overview)  
 [Adding new agent](#adding-new-agent)  
-[Running locally](#running-locally)  
 
 # Overview
 
@@ -19,6 +18,3 @@ JAlgoArena is a programming contest platform which you may use to host your comp
 
 * [Adding new Judge Agent](https://github.com/spolnik/JAlgoArena/wiki/Implementing-new-Judge-Agent)
 
-# Running locally
-
-* Running JAlgoArena locally (TODO)
